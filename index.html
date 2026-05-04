@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Владислав & София — Свадьба 7 августа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cover-adjustments.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        /* Буквы — Great Vibes или Pacifico; цифры 0–9 — Great Vibes Digits (тот же рисунок, отдельное @font-face) */
+        fontFamily: {
+          /* Great Vibes Digits — только 0–9; буквы берутся из следующего в стеке */
+          sans: ['Great Vibes Digits', 'Great Vibes', 'cursive'],
+          serif: ['Great Vibes Digits', 'Great Vibes', 'cursive'],
+          greatVibes: ['Great Vibes Digits', 'Great Vibes', 'cursive'],
+          pacifico: ['Great Vibes Digits', 'Pacifico', 'cursive'],
+        },
+        extend: {
+          colors: {
+            /* Cream family — тёплая нейтральная основа */
+            'cream-white': '#FFFDF5',   /* почти белый крем — основной фон */
+            'cream-rich':  '#F5EDD6',   /* насыщенный крем — hero, RSVP */
+            'cream-amber': '#EAD9B0',   /* янтарный крем — бордюры, разделители */
+            /* Blue family — воздушный акцент */
+            ice:         '#EAF6FE',   /* ледяной голубой — фон second секций */
+            sky:         '#A4D6F9',   /* базовый небесно-голубой — ключевой акцент */
+            'sky-mid':     '#5BB2F0',   /* средний голубой — subheadings, иконки */
+            navy:        '#1A7DC4',   /* насыщенный голубой — CTA, активные ссылки */
+            'navy-deep':   '#0A4D73',   /* тёмно-морской — H1, футер, текст на светлом */
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    html,
+    body {
+      background: #FFFDF5;
+    }
+
+    .cover-bg {
+      background-image: url('assets/обложка/обложка.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .cover-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.2) 0%,
+        rgba(0,0,0,0.1) 40%,
+        rgba(0,0,0,0.3) 100%
+      );
+    }
+
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.7), transparent);
+    }
+
+    .flip-card {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    /* Детские фото: только класс .is-flipped (клик/тач) — не :hover, чтобы карточки были независимы и переворачивались обратно на телефоне */
+    #childhood-story .childhood-photo-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    #childhood-story .childhood-photo-card.flip-card {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #childhood-story .childhood-photo-card.flip-card:focus-visible {
+      outline: 2px solid #1a7dc4;
+      outline-offset: 4px;
+    }
+
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .float-anim {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .photo-frame {
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.1),
+        0 10px 40px rgba(0,0,0,0.15),
+        inset 0 0 0 4px rgba(255,255,255,0.3);
+    }
+
+    @keyframes countIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .count-digit {
+      animation: countIn 0.6s ease-out forwards;
+    }
+
+    .heartbeat {
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.05); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.08); }
+    }
+
+    /* Свиток: внешнюю тень даём .schedule-scroll-paper (box-shadow), не filter на .schedule-scroll — filter на большом блоке даёт лаг при скролле */
+    .schedule-scroll-roll {
+      height: 1.125rem;
+      margin-left: 8%;
+      margin-right: 8%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #b8a68c 0%, #cbb896 18%, #dcc9a8 42%, #e8d4b8 62%, #efe2cc 88%, #e5d8be 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.18),
+        0 2px 4px rgba(10, 77, 115, 0.08);
+    }
+    @media (min-width: 768px) {
+      .schedule-scroll-roll {
+        height: 1.35rem;
+        margin-left: 10%;
+        margin-right: 10%;
+      }
+    }
+    .schedule-scroll-roll--top {
+      position: relative;
+      z-index: 3;
+      margin-bottom: -0.35rem;
+    }
+    .schedule-scroll-roll--bottom {
+      position: relative;
+      z-index: 3;
+      margin-top: -0.35rem;
+    }
+    .schedule-scroll-paper {
+      position: relative;
+      z-index: 2;
+      background:
+        linear-gradient(90deg, rgba(220, 205, 180, 0.35) 0%, rgba(255, 253, 248, 0) 8%, rgba(255, 253, 248, 0) 92%, rgba(220, 205, 180, 0.35) 100%),
+        linear-gradient(180deg, #faf6ee 0%, #fffdf8 12%, #fffdf8 88%, #f7f1e6 100%);
+      border-left: 1px solid rgba(200, 182, 152, 0.65);
+      border-right: 1px solid rgba(200, 182, 152, 0.65);
+      box-shadow:
+        0 16px 32px rgba(10, 77, 115, 0.12),
+        inset 0 0 60px rgba(255, 252, 245, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    @keyframes fast-gradient-shift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .childhood-story-eyebrow-gradient,
+    .gallery-section-eyebrow-gradient {
+      display: inline-block;
+      background: linear-gradient(
+        90deg,
+        #A4D6F9,
+        #5BB2F0,
+        #1A7DC4,
+        #0A4D73,
+        #5BB2F0,
+        #A4D6F9
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: fast-gradient-shift 2s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .childhood-story-eyebrow-gradient,
+      .gallery-section-eyebrow-gradient {
+        animation: none;
+        background: #1A7DC4;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+        -webkit-text-fill-color: #1A7DC4;
+        color: #1A7DC4;
+      }
+    }
+
+    /* Тематические рамки заголовков: кольца + крем/золото/голубой (без чужого эскиза) */
+    .heading-wedding-frame {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .heading-wedding-frame__plate {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(94vw, 42rem);
+      padding: 0.55rem 1.65rem 0.75rem;
+      border-radius: 9999px;
+      background: linear-gradient(168deg, rgba(255, 253, 245, 0.98) 0%, rgba(252, 247, 236, 0.94) 45%, rgba(245, 237, 214, 0.35) 100%);
+      border: 2px solid #EAD9B0;
+      box-shadow:
+        0 0 0 1px rgba(26, 125, 196, 0.2),
+        0 12px 32px rgba(10, 77, 115, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .heading-wedding-frame__plate > p {
+      margin: 0;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .heading-wedding-frame__rings {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      line-height: 0;
+    }
+    .heading-wedding-frame__ring {
+      display: block;
+      width: 11px;
+      height: 11px;
+      border: 2px solid #1A7DC4;
+      border-radius: 50%;
+      opacity: 0.85;
+      margin: 0 -3px;
+      box-shadow: 0 1px 2px rgba(10, 77, 115, 0.12);
+    }
+    .heading-wedding-frame__spark {
+      position: absolute;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #A4D6F9 0%, rgba(164, 214, 249, 0.2) 70%);
+      opacity: 0.65;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .heading-wedding-frame__spark--l { left: 12px; }
+    .heading-wedding-frame__spark--r { right: 12px; }
+    @media (min-width: 640px) {
+      .heading-wedding-frame__plate {
+        padding: 0.6rem 2.15rem 0.85rem;
+      }
+      .heading-wedding-frame__ring {
+        width: 12px;
+        height: 12px;
+        margin: 0 -3px;
+      }
+    }
+    @media (min-width: 768px) {
+      .heading-wedding-frame__plate {
+        padding: 0.65rem 2.65rem 0.9rem;
+      }
+    }
+    /* «Наша история» — мягкие боковые сердечки */
+    .heading-wedding-frame--story .heading-wedding-frame__plate::before,
+    .heading-wedding-frame--story .heading-wedding-frame__plate::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      transform: translateY(-50%);
+      background: linear-gradient(165deg, #A4D6F9 0%, #1A7DC4 100%);
+      opacity: 0.38;
+      pointer-events: none;
+      clip-path: polygon(50% 90%, 8% 38%, 36% 8%, 50% 22%, 64% 8%, 92% 38%);
+    }
+    .heading-wedding-frame--story .heading-wedding-frame__plate::before { left: 12px; }
+    .heading-wedding-frame--story .heading-wedding-frame__plate::after { right: 12px; }
+    /* «Галерея» и «Расписание» — двойная кайма (как кадр / аккуратный блок) */
+    .heading-wedding-frame--gallery .heading-wedding-frame__plate,
+    .heading-wedding-frame--schedule .heading-wedding-frame__plate,
+    .heading-wedding-frame--dress-code .heading-wedding-frame__plate {
+      border-style: solid;
+      box-shadow:
+        0 0 0 1px rgba(26, 125, 196, 0.2),
+        0 0 0 4px rgba(255, 253, 245, 0.9),
+        0 12px 32px rgba(10, 77, 115, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    /* Нижний блок «До нашей свадьбы» — акцент на кольцах, без боковых форм */
+    .heading-wedding-frame--countdown .heading-wedding-frame__ring {
+      border-color: #0A4D73;
+      opacity: 0.75;
+    }
+
+    /* Обложка, только телефон: кольца + Владислав, сердце, София (без рамки) */
+    .cover-nameplate-mobile__stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: min(92vw, 20rem);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cover-nameplate-mobile__stack .heading-wedding-frame__rings {
+      margin-bottom: 0.15rem;
+    }
+    .cover-nameplate-mobile__col {
+      text-align: center;
+    }
+    .cover-nameplate-mobile__hearts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0.35rem 0;
+      opacity: 0.9;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    .cover-nameplate-mobile__hearts svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: block;
+    }
+    @media (min-width: 400px) {
+      .cover-nameplate-mobile__hearts svg {
+        width: 1.35rem;
+        height: 1.35rem;
+      }
+    }
+
+    .global-page-decor .decor-blob {
+      border-radius: 9999px;
+    }
+    @keyframes decor-drift {
+      0%, 100% { transform: translate(0, 0) rotate(var(--decor-rot, 0deg)); }
+      50% { transform: translate(6px, -10px) rotate(var(--decor-rot, 0deg)); }
+    }
+    .decor-float {
+      animation: decor-drift 14s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .decor-float { animation: none; }
+    }
+
+    /*
+      Шарики z-4 под секциями (z-10): контент целиком выше шарика.
+      Фоны секций — полупрозрачные (см. rgba в разметке), иначе слой z-10 полностью «глушит» шарики.
+    */
+    #heart-balloons-site-wide.heart-balloons-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+    }
+    @keyframes heart-balloon-rise {
+      0% {
+        transform: translate3d(var(--hb-drift-start, 0px), 0, 0) rotate(var(--hb-rot, -8deg)) scale(var(--hb-s, 1));
+        opacity: 0;
+      }
+      7% { opacity: var(--hb-o, 0.48); }
+      93% { opacity: var(--hb-o, 0.42); }
+      100% {
+        transform: translate3d(var(--hb-drift, 18px), calc(-1 * var(--hb-travel, 130vh)), 0) rotate(var(--hb-rot2, 7deg)) scale(var(--hb-s2, var(--hb-s, 1)));
+        opacity: 0;
+      }
+    }
+    .heart-balloons-layer .heart-balloon-rise {
+      position: absolute;
+      left: var(--hb-x, 12%);
+      bottom: var(--hb-bottom, -2.5rem);
+      width: var(--hb-w, 2rem);
+      pointer-events: none;
+      animation: heart-balloon-rise var(--hb-dur, 17s) linear infinite;
+      animation-delay: var(--hb-delay, 0s);
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .heart-balloons-layer .heart-balloon-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 1px 3px rgba(10, 77, 115, 0.1));
+    }
+    @media (min-width: 1024px) {
+      .heart-balloons-layer .heart-balloon-svg {
+        filter: drop-shadow(0 2px 6px rgba(10, 77, 115, 0.14));
+      }
+      .heart-balloons-layer .heart-balloon-rise--lg .heart-balloon-svg {
+        filter: drop-shadow(0 5px 16px rgba(10, 77, 115, 0.18));
+      }
+    }
+    .heart-balloons-layer .heart-balloon-string {
+      width: 1px;
+      height: 1.35rem;
+      margin: -2px auto 0;
+      background: linear-gradient(to bottom, rgba(26, 125, 196, 0.4), rgba(26, 125, 196, 0.06));
+      border-radius: 1px;
+    }
+    .heart-balloons-layer .heart-balloon-rise--lg {
+      bottom: var(--hb-bottom, -3.75rem);
+    }
+    .heart-balloons-layer .heart-balloon-rise--lg .heart-balloon-string {
+      height: 2.15rem;
+      width: 1.5px;
+      margin-top: -3px;
+      background: linear-gradient(to bottom, rgba(26, 125, 196, 0.45), rgba(26, 125, 196, 0.08));
+    }
+    #dress-code .dress-code-gallery__item {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    @media (hover: hover) {
+      #dress-code .dress-code-gallery__item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 36px rgba(10, 77, 115, 0.12);
+      }
+    }
+    /*
+      Дресс-код: только вертикальный градиент; верх = низ галереи, низ = верх расписания
+      (те же rgba), без горизонтальной «каймы» — иначе видны псевдо-пересечения по краям.
+    */
+    #dress-code .dress-code-section-bg {
+      background-color: rgb(255 253 245 / 0.78);
+      /* Верхний слой — мягкое «вплавление» от галереи; ниже — основной градиент секции */
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(255, 253, 245, 0.97) 0%,
+          rgba(255, 253, 245, 0.35) clamp(36px, 9vh, 100px),
+          rgba(255, 253, 245, 0) clamp(56px, 14vh, 160px)
+        ),
+        linear-gradient(
+          180deg,
+          rgb(255 253 245 / 0.78) 0%,
+          rgb(251 244 234 / 0.8) 26%,
+          rgb(242 229 208 / 0.79) 50%,
+          rgb(251 244 234 / 0.8) 74%,
+          rgb(255 253 245 / 0.78) 100%
+        );
+    }
+    @media (min-width: 1024px) {
+      #site-side-filigree .site-side-filigree__strip {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        pointer-events: none;
+        overflow: hidden;
+        width: min(11vw, 10.75rem);
+        background-image: url('assets/side-rings-tile.svg');
+        background-repeat: repeat-y;
+        background-attachment: scroll;
+        background-position: left calc(min(11vw, 10.75rem) * 0.5 - 130px) top;
+        background-size: 260px auto;
+        opacity: 0.42;
+        --filigree-fade: clamp(72px, 14vh, 160px);
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0,
+          #000 min(var(--filigree-fade), 38%),
+          #000 max(calc(100% - var(--filigree-fade)), 62%),
+          transparent 100%
+        );
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0,
+          #000 min(var(--filigree-fade), 38%),
+          #000 max(calc(100% - var(--filigree-fade)), 62%),
+          transparent 100%
+        );
+      }
+      #site-side-filigree .site-side-filigree__strip--left {
+        left: 0;
+      }
+      #site-side-filigree .site-side-filigree__strip--right {
+        right: 0;
+        left: auto;
+        background-image: url('assets/side-rings-tile-mirror.svg');
+        background-position: right calc(min(11vw, 10.75rem) * 0.5 - 130px) top;
+      }
+      #heart-balloons-site-wide.heart-balloons-layer {
+        left: min(11vw, 10.75rem) !important;
+        right: min(11vw, 10.75rem) !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        width: auto !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .heart-balloons-layer .heart-balloon-rise {
+        animation: none !important;
+        opacity: 0 !important;
+        visibility: hidden;
+      }
+    }
+
+    /* Галерея: кнопки карусели — крем, золотая кайма, лёгкий «ледяной» ореол (как паспарту секции) */
+    #wedding-gallery .carousel-nav-btn {
+      border: 2px solid #ead9b0;
+      background: linear-gradient(165deg, #fffdfb 0%, #f5edd6 48%, #fffdfb 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 248, 0.96),
+        0 0 0 1px rgba(164, 214, 249, 0.32),
+        0 8px 22px rgba(26, 125, 196, 0.14),
+        0 2px 8px rgba(10, 77, 115, 0.08);
+      color: #0a4d73;
+      transition: transform 0.2s ease, box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+    #wedding-gallery .carousel-nav-btn:hover {
+      border-color: #c9b08a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 0 0 2px rgba(164, 214, 249, 0.42),
+        0 11px 30px rgba(26, 125, 196, 0.2),
+        0 4px 12px rgba(10, 77, 115, 0.1);
+    }
+    #wedding-gallery .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    #wedding-gallery .carousel-nav-btn:focus-visible {
+      outline: 2px solid #1a7dc4;
+      outline-offset: 3px;
+    }
+
+    /* Точки: кремово-золотистые точки — активная «капсула» в палитре свадьбы */
+    #wedding-gallery #carousel-dots .carousel-dot {
+      display: inline-block;
+      width: 0.5rem;
+      height: 0.5rem;
+      vertical-align: middle;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      border: 1px solid rgba(234, 217, 176, 0.75);
+      background: rgba(201, 176, 138, 0.35);
+      box-shadow: 0 1px 3px rgba(10, 77, 115, 0.08);
+      transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    #wedding-gallery #carousel-dots .carousel-dot.is-current {
+      width: 1.625rem;
+      height: 0.4rem;
+      border-color: #c9b08a;
+      background: linear-gradient(90deg, #0a4d73, #1a7dc4 45%, #5bb2f0);
+      box-shadow:
+        0 0 12px rgba(164, 214, 249, 0.4),
+        0 3px 8px rgba(10, 77, 115, 0.12);
+    }
+
+    /* Музыкальный мини-плеер: только кнопка в полупрозрачной оболочке */
+    .site-music-player {
+      position: fixed;
+      z-index: 30;
+      width: auto;
+      max-width: none;
+    }
+    @media (max-width: 767px) {
+      .site-music-player {
+        top: auto;
+        right: auto;
+        bottom: max(0.55rem, env(safe-area-inset-bottom, 0px));
+        left: max(0.55rem, env(safe-area-inset-left, 0px));
+      }
+    }
+    @media (min-width: 768px) {
+      .site-music-player {
+        top: max(0.55rem, env(safe-area-inset-top, 0px));
+        right: max(0.55rem, env(safe-area-inset-right, 0px));
+        bottom: auto;
+        left: auto;
+      }
+    }
+    .site-music-player__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      box-sizing: border-box;
+      padding: 0.45rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(234, 217, 176, 0.62);
+      background: linear-gradient(
+        168deg,
+        rgba(255, 253, 245, 0.68) 0%,
+        rgba(252, 247, 236, 0.58) 48%,
+        rgba(234, 246, 254, 0.38) 100%
+      );
+      box-shadow:
+        0 0 0 1px rgba(26, 125, 196, 0.12),
+        0 12px 32px rgba(10, 77, 115, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .site-music-player__btn {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.125rem;
+      height: 3.125rem;
+      border-radius: 9999px;
+      border: 2px solid #ead9b0;
+      cursor: pointer;
+      color: #0a4d73;
+      background: linear-gradient(168deg, #fffdfb 0%, #fcf7ec 42%, #f5edd6 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 8px rgba(10, 77, 115, 0.12);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .site-music-player__btn:hover {
+      border-color: #c9b08a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 4px 14px rgba(10, 77, 115, 0.14);
+    }
+    .site-music-player__btn:active {
+      transform: scale(0.96);
+    }
+    .site-music-player__btn:focus-visible {
+      outline: 2px solid #1a7dc4;
+      outline-offset: 2px;
+    }
+    .site-music-player__btn .site-music-player__icon--play,
+    .site-music-player__btn .site-music-player__icon--pause {
+      width: 1.35rem;
+      height: 1.35rem;
+      flex-shrink: 0;
+    }
+    /* Только play по умолчанию; .btn svg { display:block } иначе перебивает display:none у паузы */
+    .site-music-player__btn .site-music-player__icon--play {
+      display: block;
+    }
+    .site-music-player__btn .site-music-player__icon--pause {
+      display: none;
+    }
+    .site-music-player.is-playing .site-music-player__btn .site-music-player__icon--play {
+      display: none;
+    }
+    .site-music-player.is-playing .site-music-player__btn .site-music-player__icon--pause {
+      display: block;
+    }
+    .site-music-player--error .site-music-player__inner {
+      border-color: rgba(200, 90, 90, 0.55);
+      box-shadow:
+        0 0 0 1px rgba(200, 90, 90, 0.2),
+        0 12px 32px rgba(10, 77, 115, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden font-sans antialiased">
+
+  <main class="relative isolate bg-[#FFFDF5]">
+  <!-- Аудио: автозапуск пробуется при загрузке (браузер может запретить до первого клика). Файл: assets/music/melody.mp3 -->
+  <div class="site-music-player" id="site-music-player" role="region" aria-label="Воспроизведение фоновой музыки">
+    <audio id="site-music-audio" preload="auto" playsinline loop></audio>
+    <div class="site-music-player__inner">
+      <button type="button" class="site-music-player__btn" id="site-music-toggle" aria-pressed="false" aria-label="Включить музыку">
+        <svg class="site-music-player__icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>
+        <svg class="site-music-player__icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Декор z-1; шарики z-4 (под секциями z-10; видны сквозь полупрозрачные фоны секций) -->
+  <div class="global-page-decor pointer-events-none absolute inset-0 z-[1] w-full overflow-hidden" aria-hidden="true">
+    <div class="decor-blob absolute -top-32 left-[-12%] w-[min(85vw,28rem)] h-[min(85vw,28rem)] bg-[#EAD9B0]/20 blur-3xl"></div>
+    <div class="decor-blob absolute top-[6%] right-[-8%] w-[min(75vw,24rem)] h-[min(75vw,24rem)] bg-[#A4D6F9]/14 blur-3xl"></div>
+    <div class="decor-blob absolute top-[14%] left-[20%] w-72 h-72 bg-[#F5EDD6]/25 blur-2xl"></div>
+    <div class="decor-blob absolute top-[22%] right-[12%] w-80 h-80 bg-[#EAD9B0]/18 blur-2xl"></div>
+    <div class="decor-blob absolute top-[32%] -left-16 w-96 h-96 bg-[#F5EDD6]/22 blur-3xl"></div>
+    <div class="decor-blob absolute top-[38%] left-1/2 -translate-x-1/2 w-[min(95vw,40rem)] h-[min(95vw,40rem)] bg-[#FFFDF5]/35 blur-3xl"></div>
+    <div class="decor-blob absolute top-[48%] right-[-10%] w-[28rem] h-[28rem] bg-[#A4D6F9]/12 blur-3xl"></div>
+    <div class="decor-blob absolute top-[55%] left-[8%] w-64 h-64 bg-[#EAD9B0]/16 blur-2xl"></div>
+    <div class="decor-blob absolute top-[62%] right-[25%] w-72 h-72 bg-[#F5EDD6]/20 blur-2xl"></div>
+    <div class="decor-blob absolute top-[72%] -left-[5%] w-[26rem] h-[26rem] bg-[#5BB2F0]/10 blur-3xl"></div>
+    <div class="decor-blob absolute top-[78%] right-0 w-80 h-80 bg-[#EAD9B0]/14 blur-2xl"></div>
+    <div class="decor-blob absolute top-[88%] left-[15%] w-[22rem] h-[22rem] bg-[#EAF6FE]/40 blur-3xl"></div>
+    <div class="decor-blob absolute top-[95%] right-[10%] w-96 h-96 bg-[#A4D6F9]/11 blur-3xl"></div>
+    <div class="decor-blob absolute top-[104%] left-1/2 -translate-x-1/2 w-[min(100vw,48rem)] h-48 bg-[#F5EDD6]/15 blur-3xl"></div>
+
+    <!-- Кольца, ромбы, линии -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="decor-float absolute top-[10%] left-[4%] w-20 h-20 rounded-full border-2 border-[#1A7DC4]/[0.12]" style="--decor-rot: -8deg;"></div>
+      <div class="absolute top-[8%] right-[22%] h-3 w-3 rotate-45 border border-[#EAD9B0]/40"></div>
+      <div class="decor-float absolute top-[26%] right-[6%] w-28 h-28 rounded-full border border-[#A4D6F9]/25" style="--decor-rot: 6deg;"></div>
+      <div class="absolute top-[40%] left-[3%] h-2 w-2 rounded-full bg-[#5BB2F0]/25"></div>
+      <div class="absolute top-[44%] right-[30%] h-4 w-4 rotate-45 bg-[#EAD9B0]/20"></div>
+      <div class="decor-float absolute top-[58%] left-[40%] w-32 h-32 rounded-full border border-[#0A4D73]/[0.06]" style="--decor-rot: 0deg;"></div>
+      <div class="absolute top-[76%] right-[20%] w-2.5 h-2.5 rounded-full bg-[#1A7DC4]/20"></div>
+      <div class="decor-float absolute top-[82%] left-[8%] w-24 h-24 rounded-full border-2 border-dashed border-[#EAD9B0]/30" style="--decor-rot: -4deg;"></div>
+      <div class="absolute top-[35%] left-[48%] h-px w-16 bg-gradient-to-r from-transparent via-[#A4D6F9]/30 to-transparent"></div>
+      <div class="absolute top-[72%] right-[38%] h-px w-12 bg-gradient-to-r from-transparent via-[#EAD9B0]/35 to-transparent"></div>
+    </div>
+  </div>
+
+  <!-- ===== HERO / COVER SECTION ===== -->
+  <section id="cover" class="relative z-[20] w-full overflow-hidden cover-bg text-white" style="height: 100dvh;">
+
+    <!-- Лёгкий декор поверх фото, под затемнением -->
+    <div class="pointer-events-none absolute inset-0 z-[1] overflow-hidden opacity-90 mix-blend-soft-light" aria-hidden="true">
+      <div class="absolute -top-20 -right-16 w-[28rem] h-[28rem] rounded-full bg-white/25 blur-3xl"></div>
+      <div class="absolute bottom-0 left-[-20%] w-[32rem] h-[32rem] rounded-full bg-[#A4D6F9]/30 blur-3xl"></div>
+      <div class="absolute top-1/3 left-1/4 w-64 h-64 rounded-full bg-[#EAD9B0]/20 blur-2xl"></div>
+    </div>
+
+    <!-- Overlay gradient -->
+    <div class="absolute inset-0 cover-overlay z-[2]"></div>
+
+    <!-- Desktop: Vladislav upper-right, Sofia lower-left | Mobile: names stacked vertically -->
+    <div class="relative z-[11] w-full h-full flex flex-col justify-between px-6 sm:px-10 md:px-16 pb-2 md:pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-40">
+
+      <!-- Телефон: кольца, Владислав, сердце, София (без рамки) -->
+      <div class="cover-nameplate-mobile heading-wedding-frame md:hidden w-full shrink-0 pt-1 pb-2">
+        <div class="cover-nameplate-mobile__stack text-white">
+          <span class="heading-wedding-frame__rings" aria-hidden="true">
+            <i class="heading-wedding-frame__ring"></i>
+            <i class="heading-wedding-frame__ring"></i>
+          </span>
+          <div class="cover-nameplate-mobile__col">
+            <p class="text-[8px] tracking-[0.26em] uppercase opacity-55 font-sans mb-1">Жених</p>
+            <p class="text-4xl sm:text-5xl font-light opacity-95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] leading-tight">Владислав</p>
+          </div>
+          <div class="cover-nameplate-mobile__hearts text-[#A4D6F9]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <div class="cover-nameplate-mobile__col">
+            <p class="text-[8px] tracking-[0.26em] uppercase opacity-55 font-sans mb-1">Невеста</p>
+            <p class="text-4xl sm:text-5xl font-light opacity-95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] leading-tight">София</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Десктоп: Владислав справа вверху -->
+      <div class="hidden md:flex justify-end items-start md:pt-4">
+        <div class="text-right">
+          <p class="text-[15px] tracking-[0.35em] uppercase opacity-50 font-sans">Жених</p>
+          <p class="text-4xl sm:text-5xl lg:text-6xl opacity-95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+            Владислав
+          </p>
+        </div>
+      </div>
+
+      <!-- Единый блок: сердце (только md+) + счётчик -->
+      <div class="cover-heart-countdown flex w-full flex-col items-center gap-4 sm:gap-5 order-2 md:order-none">
+        <div class="heart-section hidden md:flex flex-col items-center">
+          <div class="heartbeat opacity-90">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <div id="countdown" class="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 mb-0 w-full pb-1">
+          <p class="font-bold text-[10px] sm:text-xs md:text-sm tracking-[0.3em] uppercase opacity-95 font-sans font-pacifico text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]">До нашей свадьбы</p>
+          <div class="flex gap-3 sm:gap-5 md:gap-10 lg:gap-14">
+            <div class="flex flex-col items-center">
+              <span id="days" class="font-serif text-2xl sm:text-3xl md:text-6xl lg:text-7xl font-light count-digit leading-none">—</span>
+              <span class="count-unit-label font-pacifico font-bold text-[9px] sm:text-[11px] tracking-widest uppercase opacity-60 mt-1">дней</span>
+            </div>
+            <div class="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-light opacity-30 self-start mt-0 sm:mt-1">:</div>
+            <div class="flex flex-col items-center">
+              <span id="hours" class="font-serif text-2xl sm:text-3xl md:text-6xl lg:text-7xl font-light count-digit leading-none">—</span>
+              <span class="count-unit-label font-pacifico font-bold text-[9px] sm:text-[11px] tracking-widest uppercase opacity-60 mt-1">часов</span>
+            </div>
+            <div class="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-light opacity-30 self-start mt-0 sm:mt-1">:</div>
+            <div class="flex flex-col items-center">
+              <span id="minutes" class="font-serif text-2xl sm:text-3xl md:text-6xl lg:text-7xl font-light count-digit leading-none">—</span>
+              <span class="count-unit-label font-pacifico font-bold text-[9px] sm:text-[11px] tracking-widest uppercase opacity-60 mt-1">минут</span>
+            </div>
+            <div class="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-light opacity-30 self-start mt-0 sm:mt-1">:</div>
+            <div class="flex flex-col items-center">
+              <span id="seconds" class="font-serif text-2xl sm:text-3xl md:text-6xl lg:text-7xl font-light count-digit leading-none">—</span>
+              <span class="count-unit-label font-pacifico font-bold text-[9px] sm:text-[11px] tracking-widest uppercase opacity-60 mt-1">секунд</span>
+            </div>
+          </div>
+          <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl opacity-90 -mt-1 sm:mt-0 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">7 августа 2026</p>
+        </div>
+      </div>
+
+      <!-- Десктоп: София слева внизу -->
+      <div class="cover-desktop-sofia hidden md:flex flex-col md:flex-row md:justify-between md:items-end gap-1 md:gap-0 order-3 md:order-none">
+        <div>
+          <p class="text-[15px] tracking-[0.35em] uppercase opacity-50 font-sans">Невеста</p>
+          <p class="text-4xl sm:text-5xl lg:text-6xl opacity-95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+            София
+          </p>
+        </div>
+        <div></div>
+      </div>
+
+      <!-- Только md+: на телефоне скрыт целиком (без стрелки) -->
+      <div class="scroll-indicator hidden md:flex flex-col items-center gap-1 pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] order-last shrink-0 w-full">
+        <p class="font-bold text-[10px] sm:text-xs md:text-sm tracking-[0.3em] uppercase opacity-95 font-sans font-pacifico text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">листайте</p>
+        <svg class="w-3 h-3 sm:w-4 sm:h-4 animate-bounce opacity-70" fill="none" stroke="white" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Фикс-слой шариков: под секциями, просвечивает сквозь rgba-фоны -->
+  <div id="heart-balloons-site-wide" class="heart-balloons-layer pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 5.5%; --hb-w: 3.85rem; --hb-dur: 24.0s; --hb-delay: 0.00s; --hb-drift-start: -10px; --hb-drift: -24px; --hb-rot: -11deg; --hb-rot2: -7deg; --hb-s: 0.74; --hb-o: 0.29; --hb-travel: 102vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.42);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 25.5%; --hb-w: 1.16rem; --hb-dur: 12.3s; --hb-delay: -1.17s; --hb-drift-start: -5px; --hb-drift: -16px; --hb-rot: -10deg; --hb-rot2: -4deg; --hb-s: 0.77; --hb-o: 0.31; --hb-travel: 106vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.45);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 51.5%; --hb-w: 1.27rem; --hb-dur: 13.1s; --hb-delay: -2.34s; --hb-drift-start: 0px; --hb-drift: -8px; --hb-rot: -9deg; --hb-rot2: -1deg; --hb-s: 0.80; --hb-o: 0.32; --hb-travel: 110vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.48);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 83.5%; --hb-w: 1.38rem; --hb-dur: 14.0s; --hb-delay: -3.51s; --hb-drift-start: 5px; --hb-drift: 0px; --hb-rot: -8deg; --hb-rot2: 2deg; --hb-s: 0.82; --hb-o: 0.34; --hb-travel: 114vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 34.5%; --hb-w: 1.49rem; --hb-dur: 14.8s; --hb-delay: -4.68s; --hb-drift-start: 10px; --hb-drift: 8px; --hb-rot: -7deg; --hb-rot2: 5deg; --hb-s: 0.85; --hb-o: 0.36; --hb-travel: 118vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.38);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 78.5%; --hb-w: 1.60rem; --hb-dur: 15.6s; --hb-delay: -5.85s; --hb-drift-start: -10px; --hb-drift: 16px; --hb-rot: -6deg; --hb-rot2: 8deg; --hb-s: 0.88; --hb-o: 0.38; --hb-travel: 122vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.5);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 41.5%; --hb-w: 1.71rem; --hb-dur: 16.4s; --hb-delay: -7.02s; --hb-drift-start: -5px; --hb-drift: 24px; --hb-rot: -5deg; --hb-rot2: -5deg; --hb-s: 0.91; --hb-o: 0.39; --hb-travel: 126vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 10.5%; --hb-w: 4.49rem; --hb-dur: 25.4s; --hb-delay: -8.19s; --hb-drift-start: 0px; --hb-drift: -24px; --hb-rot: -4deg; --hb-rot2: -2deg; --hb-s: 0.94; --hb-o: 0.41; --hb-travel: 130vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.46);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 72.5%; --hb-w: 1.93rem; --hb-dur: 18.1s; --hb-delay: -9.36s; --hb-drift-start: 5px; --hb-drift: -16px; --hb-rot: -3deg; --hb-rot2: 1deg; --hb-s: 0.96; --hb-o: 0.43; --hb-travel: 134vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.42);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 53.5%; --hb-w: 2.04rem; --hb-dur: 18.9s; --hb-delay: -10.53s; --hb-drift-start: 10px; --hb-drift: -8px; --hb-rot: -2deg; --hb-rot2: 4deg; --hb-s: 0.74; --hb-o: 0.44; --hb-travel: 138vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.45);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 40.5%; --hb-w: 2.15rem; --hb-dur: 11.5s; --hb-delay: -11.70s; --hb-drift-start: -10px; --hb-drift: 0px; --hb-rot: -1deg; --hb-rot2: 7deg; --hb-s: 0.77; --hb-o: 0.46; --hb-travel: 142vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.48);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 33.5%; --hb-w: 2.26rem; --hb-dur: 12.3s; --hb-delay: -12.87s; --hb-drift-start: -5px; --hb-drift: 8px; --hb-rot: 0deg; --hb-rot2: -6deg; --hb-s: 0.80; --hb-o: 0.29; --hb-travel: 146vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 32.5%; --hb-w: 1.05rem; --hb-dur: 13.1s; --hb-delay: -14.04s; --hb-drift-start: 0px; --hb-drift: 16px; --hb-rot: 1deg; --hb-rot2: -3deg; --hb-s: 0.82; --hb-o: 0.31; --hb-travel: 150vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.38);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 37.5%; --hb-w: 1.16rem; --hb-dur: 14.0s; --hb-delay: -15.21s; --hb-drift-start: 5px; --hb-drift: 24px; --hb-rot: 2deg; --hb-rot2: 0deg; --hb-s: 0.85; --hb-o: 0.32; --hb-travel: 154vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.5);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 48.5%; --hb-w: 5.13rem; --hb-dur: 26.8s; --hb-delay: -16.38s; --hb-drift-start: 10px; --hb-drift: -24px; --hb-rot: 3deg; --hb-rot2: 3deg; --hb-s: 0.88; --hb-o: 0.34; --hb-travel: 158vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 65.5%; --hb-w: 1.38rem; --hb-dur: 15.6s; --hb-delay: -0.55s; --hb-drift-start: -10px; --hb-drift: -16px; --hb-rot: 4deg; --hb-rot2: 6deg; --hb-s: 0.91; --hb-o: 0.36; --hb-travel: 162vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.46);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 88.5%; --hb-w: 1.49rem; --hb-dur: 16.4s; --hb-delay: -1.72s; --hb-drift-start: -5px; --hb-drift: -8px; --hb-rot: 5deg; --hb-rot2: -7deg; --hb-s: 0.94; --hb-o: 0.38; --hb-travel: 166vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.42);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 30.5%; --hb-w: 1.60rem; --hb-dur: 17.2s; --hb-delay: -2.89s; --hb-drift-start: 0px; --hb-drift: 0px; --hb-rot: 6deg; --hb-rot2: -4deg; --hb-s: 0.96; --hb-o: 0.39; --hb-travel: 170vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.45);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 65.5%; --hb-w: 1.71rem; --hb-dur: 18.1s; --hb-delay: -4.06s; --hb-drift-start: 5px; --hb-drift: 8px; --hb-rot: 7deg; --hb-rot2: -1deg; --hb-s: 0.74; --hb-o: 0.41; --hb-travel: 174vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.48);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 19.5%; --hb-w: 1.82rem; --hb-dur: 18.9s; --hb-delay: -5.23s; --hb-drift-start: 10px; --hb-drift: 16px; --hb-rot: 8deg; --hb-rot2: 2deg; --hb-s: 0.77; --hb-o: 0.43; --hb-travel: 178vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 66.5%; --hb-w: 1.93rem; --hb-dur: 11.5s; --hb-delay: -6.40s; --hb-drift-start: -10px; --hb-drift: 24px; --hb-rot: 9deg; --hb-rot2: 5deg; --hb-s: 0.80; --hb-o: 0.44; --hb-travel: 102vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.38);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 32.5%; --hb-w: 4.17rem; --hb-dur: 28.2s; --hb-delay: -7.57s; --hb-drift-start: -5px; --hb-drift: -24px; --hb-rot: -11deg; --hb-rot2: 8deg; --hb-s: 0.82; --hb-o: 0.46; --hb-travel: 106vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.5);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 91.5%; --hb-w: 2.15rem; --hb-dur: 13.1s; --hb-delay: -8.74s; --hb-drift-start: 0px; --hb-drift: -16px; --hb-rot: -10deg; --hb-rot2: -5deg; --hb-s: 0.85; --hb-o: 0.29; --hb-travel: 110vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 69.5%; --hb-w: 2.26rem; --hb-dur: 14.0s; --hb-delay: -9.91s; --hb-drift-start: 5px; --hb-drift: -8px; --hb-rot: -9deg; --hb-rot2: -2deg; --hb-s: 0.88; --hb-o: 0.31; --hb-travel: 114vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.46);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 53.5%; --hb-w: 1.05rem; --hb-dur: 14.8s; --hb-delay: -11.08s; --hb-drift-start: 10px; --hb-drift: 0px; --hb-rot: -8deg; --hb-rot2: 1deg; --hb-s: 0.91; --hb-o: 0.32; --hb-travel: 118vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.42);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 43.5%; --hb-w: 1.16rem; --hb-dur: 15.6s; --hb-delay: -12.25s; --hb-drift-start: -10px; --hb-drift: 8px; --hb-rot: -7deg; --hb-rot2: 4deg; --hb-s: 0.94; --hb-o: 0.34; --hb-travel: 122vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.45);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 39.5%; --hb-w: 1.27rem; --hb-dur: 16.4s; --hb-delay: -13.42s; --hb-drift-start: -5px; --hb-drift: 16px; --hb-rot: -6deg; --hb-rot2: 7deg; --hb-s: 0.96; --hb-o: 0.36; --hb-travel: 126vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.48);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 41.5%; --hb-w: 1.38rem; --hb-dur: 17.2s; --hb-delay: -14.59s; --hb-drift-start: 0px; --hb-drift: 24px; --hb-rot: -5deg; --hb-rot2: -6deg; --hb-s: 0.74; --hb-o: 0.38; --hb-travel: 130vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 49.5%; --hb-w: 4.81rem; --hb-dur: 29.6s; --hb-delay: -15.76s; --hb-drift-start: 5px; --hb-drift: -24px; --hb-rot: -4deg; --hb-rot2: -3deg; --hb-s: 0.77; --hb-o: 0.39; --hb-travel: 134vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.38);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 63.5%; --hb-w: 1.60rem; --hb-dur: 18.9s; --hb-delay: -16.93s; --hb-drift-start: 10px; --hb-drift: -16px; --hb-rot: -3deg; --hb-rot2: 0deg; --hb-s: 0.80; --hb-o: 0.41; --hb-travel: 138vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.5);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 83.5%; --hb-w: 1.71rem; --hb-dur: 11.5s; --hb-delay: -1.10s; --hb-drift-start: -10px; --hb-drift: -8px; --hb-rot: -2deg; --hb-rot2: 3deg; --hb-s: 0.82; --hb-o: 0.43; --hb-travel: 142vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 22.5%; --hb-w: 1.82rem; --hb-dur: 12.3s; --hb-delay: -2.27s; --hb-drift-start: -5px; --hb-drift: 0px; --hb-rot: -1deg; --hb-rot2: 6deg; --hb-s: 0.85; --hb-o: 0.44; --hb-travel: 146vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.46);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 54.5%; --hb-w: 1.93rem; --hb-dur: 13.1s; --hb-delay: -3.44s; --hb-drift-start: 0px; --hb-drift: 8px; --hb-rot: 0deg; --hb-rot2: -7deg; --hb-s: 0.88; --hb-o: 0.46; --hb-travel: 150vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.42);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 5.5%; --hb-w: 2.04rem; --hb-dur: 14.0s; --hb-delay: -4.61s; --hb-drift-start: 5px; --hb-drift: 16px; --hb-rot: 1deg; --hb-rot2: -4deg; --hb-s: 0.91; --hb-o: 0.29; --hb-travel: 154vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.45);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 49.5%; --hb-w: 2.15rem; --hb-dur: 14.8s; --hb-delay: -5.78s; --hb-drift-start: 10px; --hb-drift: 24px; --hb-rot: 2deg; --hb-rot2: -1deg; --hb-s: 0.94; --hb-o: 0.31; --hb-travel: 158vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.48);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise heart-balloon-rise--lg" style="--hb-x: 12.5%; --hb-w: 3.85rem; --hb-dur: 31.0s; --hb-delay: -6.95s; --hb-drift-start: -10px; --hb-drift: -24px; --hb-rot: 3deg; --hb-rot2: 2deg; --hb-s: 0.96; --hb-o: 0.32; --hb-travel: 162vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 68.5%; --hb-w: 1.05rem; --hb-dur: 16.4s; --hb-delay: -8.12s; --hb-drift-start: -5px; --hb-drift: -16px; --hb-rot: 4deg; --hb-rot2: 5deg; --hb-s: 0.74; --hb-o: 0.34; --hb-travel: 166vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(10, 77, 115, 0.38);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 43.5%; --hb-w: 1.16rem; --hb-dur: 17.2s; --hb-delay: -9.29s; --hb-drift-start: 0px; --hb-drift: -8px; --hb-rot: 5deg; --hb-rot2: 8deg; --hb-s: 0.77; --hb-o: 0.36; --hb-travel: 170vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(26, 125, 196, 0.5);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 24.5%; --hb-w: 1.27rem; --hb-dur: 18.1s; --hb-delay: -10.46s; --hb-drift-start: 5px; --hb-drift: 0px; --hb-rot: 6deg; --hb-rot2: -5deg; --hb-s: 0.80; --hb-o: 0.38; --hb-travel: 174vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(164, 214, 249, 0.44);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+      <div class="heart-balloon-rise" style="--hb-x: 11.5%; --hb-w: 1.38rem; --hb-dur: 18.9s; --hb-delay: -11.63s; --hb-drift-start: 10px; --hb-drift: 8px; --hb-rot: 7deg; --hb-rot2: -2deg; --hb-s: 0.82; --hb-o: 0.39; --hb-travel: 178vh;">
+        <svg class="heart-balloon-svg" viewBox="0 0 24 24" style="color: rgba(91, 178, 240, 0.46);"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="heart-balloon-string"></div>
+      </div>
+
+  </div>
+
+  <!-- Боковой узор колец: fixed, lg+, z-12 поверх секций (обложка z-20 выше) -->
+  <div id="site-side-filigree" class="fixed inset-0 z-[12] pointer-events-none hidden lg:block" aria-hidden="true">
+    <div class="site-side-filigree__strip site-side-filigree__strip--left"></div>
+    <div class="site-side-filigree__strip site-side-filigree__strip--right"></div>
+  </div>
+
+  <!-- ===== CHILDHOOD PHOTOS — CREATIVE SECTION ===== -->
+  <!-- Общий фон страницы: тёплый вертикальный градиент начинается здесь (не с галереи), стык снизу = верх галереи #F5EDD6 -->
+  <section id="childhood-story" class="relative z-10 overflow-hidden py-20 md:py-32">
+    <div class="absolute inset-0 z-0 pointer-events-none bg-[linear-gradient(180deg,rgba(255,253,245,0.78)_0%,rgba(252,250,246,0.78)_18%,rgba(245,240,228,0.79)_45%,rgba(240,232,214,0.79)_72%,rgba(245,237,214,0.8)_100%)]" aria-hidden="true"></div>
+    <div class="relative z-[2]">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 px-6 relative z-10">
+      <div class="heading-wedding-frame heading-wedding-frame--story mb-3 md:mb-4">
+        <div class="heading-wedding-frame__plate">
+          <span class="heading-wedding-frame__rings" aria-hidden="true">
+            <i class="heading-wedding-frame__ring"></i>
+            <i class="heading-wedding-frame__ring"></i>
+          </span>
+          <p class="childhood-story-eyebrow-gradient font-sans font-pacifico font-bold text-base sm:text-lg md:text-xl lg:text-2xl tracking-[0.28em] uppercase">Наша история</p>
+        </div>
+      </div>
+      <h2 class="font-serif text-4xl md:text-5xl text-[#0A4D73] font-light">Когда мы были маленькими</h2>
+      <div class="w-16 h-px bg-[#EAD9B0] mx-auto mt-5"></div>
+    </div>
+
+    <!-- Main creative layout -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6">
+
+      <!-- Desktop: side-by-side with overlap, mobile: stacked -->
+      <div class="grid grid-cols-1 md:grid-cols-2 md:gap-0 items-center relative">
+
+        <!-- Vladislav card — left on desktop -->
+        <div class="relative flex justify-center md:justify-end md:pr-12 z-10 group vlad-card">
+          <div class="childhood-photo-card flip-card relative w-56 md:w-64 vlad-flip" style="transform: rotate(3deg);" role="button" tabindex="0" aria-pressed="false" aria-label="Карточка Владислава: нажмите, чтобы перевернуть">
+            <div class="flip-card-inner relative" style="transform-style: preserve-3d;">
+              <!-- Front -->
+              <div class="flip-card-front photo-frame rounded-[2px] childhood-gold-mat">
+                <div class="relative overflow-hidden bg-white rounded-[1px]">
+                  <img
+                    src="assets/детские фото/жених.jpg"
+                    alt="Владислав в детстве"
+                    class="w-full aspect-[3/4] object-cover"
+                  />
+                  <!-- Name tag on photo -->
+                  <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4 text-center">
+                    <p class="font-serif text-white text-xl text-center w-full">Владуша</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Back (fun fact) -->
+              <div class="flip-card-back absolute inset-0 photo-frame rounded-[2px] childhood-gold-mat overflow-hidden flex flex-col">
+                <div class="childhood-gold-mat-inner flex flex-1 flex-col items-center justify-center p-6 sm:p-7 text-center bg-[#0A4D73] rounded-[1px] min-h-0">
+                  <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#A4D6F9] mb-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <p class="font-serif text-[#A4D6F9] text-2xl sm:text-3xl mb-3 leading-snug">Любовь с детства</p>
+                  <p class="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed max-w-[16rem] sm:max-w-none">Каждая история начинается с первой главы. Наша — с детства.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center connector circle -->
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 hidden md:block">
+          <div class="float-anim w-16 h-16 rounded-full border-2 border-[#A4D6F9]/50 bg-[#FFFDF5] flex items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#A4D6F9">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sofia card — right on desktop -->
+        <div class="relative flex justify-center md:justify-start md:pl-12 mt-12 md:mt-0 z-10 sofia-card">
+          <div class="childhood-photo-card flip-card relative w-56 md:w-64 sofia-flip" style="transform: rotate(-3deg);" role="button" tabindex="0" aria-pressed="false" aria-label="Карточка Софии: нажмите, чтобы перевернуть">
+            <div class="flip-card-inner relative" style="transform-style: preserve-3d;">
+              <!-- Front -->
+              <div class="flip-card-front photo-frame rounded-[2px] childhood-gold-mat">
+                <div class="relative overflow-hidden bg-white rounded-[1px]">
+                  <img
+                    src="assets/детские фото/невеста.jpg"
+                    alt="София в детстве"
+                    class="w-full aspect-[3/4] object-cover"
+                  />
+                  <!-- Name tag on photo -->
+                  <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/50 to-transparent p-4 text-center">
+                    <p class="font-serif text-white text-xl text-center w-full">Фофа</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Back (fun fact) -->
+              <div class="flip-card-back absolute inset-0 photo-frame rounded-[2px] childhood-gold-mat overflow-hidden flex flex-col">
+                <div class="childhood-gold-mat-inner flex flex-1 flex-col items-center justify-center p-6 sm:p-7 text-center bg-[#0A4D73] rounded-[1px] min-h-0">
+                  <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#A4D6F9] mb-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                  </svg>
+                  <p class="font-serif text-[#A4D6F9] text-2xl sm:text-3xl mb-3 leading-snug">Две судьбы</p>
+                  <p class="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed max-w-[16rem] sm:max-w-none">Переплелись задолго до того, как мы встретились.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Connecting dots (decorative) -->
+      <div class="flex justify-center gap-3 mt-14">
+        <div class="w-1.5 h-1.5 rounded-full bg-[#A4D6F9]/40"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#A4D6F9]/60"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#A4D6F9]"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#A4D6F9]/60"></div>
+        <div class="w-1.5 h-1.5 rounded-full bg-[#A4D6F9]/40"></div>
+      </div>
+
+      <div class="flex justify-center mt-10 px-6">
+        <img
+          src="assets/детские фото/Совместное.jpg"
+          alt="Владислав и София в детстве"
+          class="w-full max-w-md h-auto object-contain shadow-lg"
+        />
+      </div>
+
+      <!-- Quote below -->
+      <p class="text-center font-serif italic text-[#0A4D73]/70 text-xl sm:text-2xl md:text-3xl mt-10 md:mt-12 leading-relaxed max-w-2xl mx-auto px-2">
+        «Две маленькие истории, которые однажды переплелись и стали одной большой»
+      </p>
+
+    </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var section = document.getElementById('childhood-story');
+      if (!section) return;
+      var cards = section.querySelectorAll('.childhood-photo-card.flip-card');
+      function syncAria(card, flipped) {
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      }
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          syncAria(card, card.classList.toggle('is-flipped'));
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          syncAria(card, card.classList.toggle('is-flipped'));
+        });
+      });
+    })();
+  </script>
+
+  <!-- ===== WEDDING PHOTOS CAROUSEL ===== -->
+  <section id="wedding-gallery" class="relative z-10 -mt-px pt-[calc(5rem+1px)] pb-20 overflow-hidden">
+    <div class="absolute inset-0 z-0 pointer-events-none bg-[linear-gradient(180deg,rgba(245,237,214,0.8)_0%,rgba(246,240,228,0.77)_22%,rgba(250,243,232,0.77)_52%,rgba(252,249,244,0.78)_82%,rgba(255,253,245,0.78)_100%)]" aria-hidden="true"></div>
+    <div class="relative z-[2]">
+    <div class="text-center mb-12 px-6">
+      <div class="heading-wedding-frame heading-wedding-frame--gallery mb-3 md:mb-4">
+        <div class="heading-wedding-frame__plate">
+          <span class="heading-wedding-frame__rings" aria-hidden="true">
+            <i class="heading-wedding-frame__ring"></i>
+            <i class="heading-wedding-frame__ring"></i>
+          </span>
+          <span class="heading-wedding-frame__spark heading-wedding-frame__spark--l" aria-hidden="true"></span>
+          <span class="heading-wedding-frame__spark heading-wedding-frame__spark--r" aria-hidden="true"></span>
+          <p class="gallery-section-eyebrow-gradient font-sans font-pacifico font-bold text-base sm:text-lg md:text-xl lg:text-2xl tracking-[0.3em] uppercase">Галерея</p>
+        </div>
+      </div>
+      <h2 class="font-serif text-4xl md:text-5xl text-[#0A4D73] font-light">Наши моменты</h2>
+      <div class="w-16 h-px bg-[#EAD9B0] mx-auto mt-5"></div>
+    </div>
+
+    <!-- Carousel container -->
+    <div class="relative max-w-6xl mx-auto px-4 md:px-12">
+
+      <!-- Slides wrapper — тот же паспарту, что у детских фото (childhood-gold-mat в cover-adjustments.css) -->
+      <div class="relative overflow-hidden childhood-gold-mat photo-frame rounded-xl md:rounded-2xl touch-pan-y" id="carousel-wrap">
+        <div class="overflow-hidden rounded-lg md:rounded-xl bg-white">
+        <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out">
+
+          <!-- Slide 1 -->
+          <div class="carousel-slide w-full flex-shrink-0">
+            <div class="carousel-slide-body flex flex-col md:flex-row gap-0">
+              <div class="carousel-slide-media shrink-0 md:w-2/3 relative overflow-hidden">
+                <img src="assets/карусель/первая_встреча.jpg" alt="Наша первая встреча" class="w-full object-cover object-[center_28%]">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              </div>
+              <div class="carousel-slide-caption flex-1 md:w-1/3 flex flex-col justify-center items-center text-center p-8 md:p-10 bg-gradient-to-br from-[#0A4D73] via-[#1A7DC4] to-[#5BB2F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-h-0">
+                <p class="font-serif italic font-light text-white text-2xl md:text-4xl lg:text-5xl leading-snug drop-shadow-sm px-1">Наша первая встреча</p>
+                <div class="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#EAD9B0] to-transparent mx-auto mt-5 md:mt-7 opacity-90"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide w-full flex-shrink-0">
+            <div class="carousel-slide-body flex flex-col md:flex-row gap-0">
+              <div class="carousel-slide-media shrink-0 md:w-2/3 relative overflow-hidden">
+                <img src="assets/карусель/вечер_полный_тепла_и_нежности.jpg" alt="Вечер, полный тепла и нежности" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              </div>
+              <div class="carousel-slide-caption flex-1 md:w-1/3 flex flex-col justify-center items-center text-center p-8 md:p-10 bg-gradient-to-br from-[#0A4D73] via-[#1A7DC4] to-[#5BB2F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-h-0">
+                <p class="font-serif italic font-light text-white text-2xl md:text-4xl lg:text-5xl leading-snug drop-shadow-sm px-1">Вечер, полный тепла и нежности</p>
+                <div class="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#EAD9B0] to-transparent mx-auto mt-5 md:mt-7 opacity-90"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide w-full flex-shrink-0">
+            <div class="carousel-slide-body flex flex-col md:flex-row gap-0">
+              <div class="carousel-slide-media shrink-0 md:w-2/3 relative overflow-hidden">
+                <img src="assets/карусель/букет.jpg" alt="Букет настолько шикарный, что любовь уже можно не объяснять" class="w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+              </div>
+              <div class="carousel-slide-caption flex-1 md:w-1/3 flex flex-col justify-center items-center text-center p-8 md:p-10 bg-gradient-to-br from-[#0A4D73] via-[#1A7DC4] to-[#5BB2F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] min-h-0">
+                <p class="font-serif italic font-light text-white text-2xl md:text-4xl lg:text-5xl leading-snug drop-shadow-sm px-1">Букет настолько шикарный, что любовь уже можно не объяснять</p>
+                <div class="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#EAD9B0] to-transparent mx-auto mt-5 md:mt-7 opacity-90"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next buttons -->
+      <button type="button" id="carousel-prev" class="carousel-nav-btn absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full z-10" aria-label="Предыдущее фото">
+        <svg class="pointer-events-none w-[18px] h-[18px] md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" id="carousel-next" class="carousel-nav-btn absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full z-10" aria-label="Следующее фото">
+        <svg class="pointer-events-none w-[18px] h-[18px] md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Индикатор слайда; листание — стрелками и свайпом по блоку карусели -->
+      <div class="flex justify-center gap-2 md:gap-2.5 mt-8 pointer-events-none select-none" id="carousel-dots" aria-hidden="true">
+        <span class="carousel-dot is-current transition-all duration-300" aria-hidden="true"></span>
+        <span class="carousel-dot transition-all duration-300" aria-hidden="true"></span>
+        <span class="carousel-dot transition-all duration-300" aria-hidden="true"></span>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <script>
+    (function() {
+      const track = document.getElementById('carousel-track');
+      const wrap = document.getElementById('carousel-wrap');
+      const dots = document.querySelectorAll('.carousel-dot');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      let current = 0;
+      const total = 3;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const swipeThresholdPx = 48;
+
+      function goTo(index) {
+        current = ((index % total) + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-current', i === current);
+        });
+      }
+
+      function onTouchStart(e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+
+      function onTouchEnd(e) {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) < swipeThresholdPx) return;
+        if (Math.abs(dx) <= Math.abs(dy)) return;
+        if (dx < 0) goTo(current + 1);
+        else goTo(current - 1);
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+      wrap.addEventListener('touchstart', onTouchStart, { passive: true });
+      wrap.addEventListener('touchend', onTouchEnd, { passive: true });
+
+      goTo(0);
+    })();
+  </script>
+
+
+  <!-- ===== DRESS CODE ===== -->
+  <section id="dress-code" class="relative z-10 -mt-px overflow-hidden py-16 md:py-20 lg:py-24 pb-20" aria-labelledby="dress-code-heading">
+    <div class="dress-code-section-bg absolute inset-0 z-0 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-[2] max-w-5xl lg:max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="text-center mb-10 md:mb-14 space-y-5">
+        <div class="heading-wedding-frame heading-wedding-frame--dress-code mb-3 md:mb-5">
+          <div class="heading-wedding-frame__plate">
+            <span class="heading-wedding-frame__rings" aria-hidden="true">
+              <i class="heading-wedding-frame__ring"></i>
+              <i class="heading-wedding-frame__ring"></i>
+            </span>
+            <span class="heading-wedding-frame__spark heading-wedding-frame__spark--l" aria-hidden="true"></span>
+            <span class="heading-wedding-frame__spark heading-wedding-frame__spark--r" aria-hidden="true"></span>
+            <p class="gallery-section-eyebrow-gradient font-sans font-pacifico font-bold text-base sm:text-lg md:text-xl lg:text-2xl tracking-[0.3em] uppercase">Дресс-код</p>
+          </div>
+        </div>
+        <h2 id="dress-code-heading" class="font-serif text-4xl md:text-5xl text-[#0A4D73] font-light">Цветовая палитра</h2>
+        <p class="text-[#0A4D73]/85 text-xl sm:text-2xl md:text-3xl max-w-3xl mx-auto leading-relaxed">
+          Так легче собраться в единое настроение праздника: ориентируйтесь на тёплую палитру — глубокий изумруд и&nbsp;нейтральный крем.<br class="hidden sm:block"/>
+          Референсы ниже — просто идеи того, как палитра может складываться в образ: от главного акцента до деликатных деталей.
+        </p>
+        <div class="w-16 h-px bg-[#EAD9B0] mx-auto"></div>
+      </div>
+
+      <!-- Референсы: имена файлов 1.jpg, 2.jpg, … задают порядок слева→направо в сетке. -->
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 lg:gap-7 list-none p-0 m-0">
+        <li class="dress-code-gallery__item flex flex-col min-h-[12rem] rounded-2xl border-2 border-[#EAD9B0]/90 bg-gradient-to-b from-[#FFFDFB] via-[#F8F2E8] to-[#EEF7FC]/50 p-3 md:p-4 shadow-[inset_0_1px_0_rgba(255,253,248,0.95),0_12px_32px_rgba(10,77,115,0.08)] overflow-hidden ring-2 ring-[#FFFDF5]/85">
+          <div class="relative flex-1 min-h-[11rem] overflow-hidden rounded-lg bg-[#faf7f3] ring-1 ring-black/10">
+            <img src="assets/дресскод/1.jpg" alt="Референс образа в палитре дресс-кода" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="640" height="800"/>
+          </div>
+        </li>
+        <li class="dress-code-gallery__item flex flex-col min-h-[12rem] rounded-2xl border-2 border-[#EAD9B0]/90 bg-gradient-to-b from-[#FFFDFB] via-[#F8F2E8] to-[#EEF7FC]/50 p-3 md:p-4 shadow-[inset_0_1px_0_rgba(255,253,248,0.95),0_12px_32px_rgba(10,77,115,0.08)] overflow-hidden ring-2 ring-[#FFFDF5]/85">
+          <div class="relative flex-1 min-h-[11rem] overflow-hidden rounded-lg bg-[#faf7f3] ring-1 ring-black/10">
+            <img src="assets/дресскод/2.jpg" alt="Референс образа в палитре дресс-кода" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="640" height="800"/>
+          </div>
+        </li>
+        <li class="dress-code-gallery__item flex flex-col min-h-[12rem] rounded-2xl border-2 border-[#EAD9B0]/90 bg-gradient-to-b from-[#FFFDFB] via-[#F8F2E8] to-[#EEF7FC]/50 p-3 md:p-4 shadow-[inset_0_1px_0_rgba(255,253,248,0.95),0_12px_32px_rgba(10,77,115,0.08)] overflow-hidden ring-2 ring-[#FFFDF5]/85">
+          <div class="relative flex-1 min-h-[11rem] overflow-hidden rounded-lg bg-[#faf7f3] ring-1 ring-black/10">
+            <img src="assets/дресскод/3.jpg" alt="Референс образа в палитре дресс-кода" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="640" height="800"/>
+          </div>
+        </li>
+        <li class="dress-code-gallery__item flex flex-col min-h-[12rem] rounded-2xl border-2 border-[#EAD9B0]/90 bg-gradient-to-b from-[#FFFDFB] via-[#F8F2E8] to-[#EEF7FC]/50 p-3 md:p-4 shadow-[inset_0_1px_0_rgba(255,253,248,0.95),0_12px_32px_rgba(10,77,115,0.08)] overflow-hidden ring-2 ring-[#FFFDF5]/85">
+          <div class="relative flex-1 min-h-[11rem] overflow-hidden rounded-lg bg-[#faf7f3] ring-1 ring-black/10">
+            <img src="assets/дресскод/4.jpg" alt="Референс образа в палитре дресс-кода" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="640" height="800"/>
+          </div>
+        </li>
+        <li class="dress-code-gallery__item flex flex-col min-h-[12rem] rounded-2xl border-2 border-[#EAD9B0]/90 bg-gradient-to-b from-[#FFFDFB] via-[#F8F2E8] to-[#EEF7FC]/50 p-3 md:p-4 shadow-[inset_0_1px_0_rgba(255,253,248,0.95),0_12px_32px_rgba(10,77,115,0.08)] overflow-hidden ring-2 ring-[#FFFDF5]/85">
+          <div class="relative flex-1 min-h-[11rem] overflow-hidden rounded-lg bg-[#faf7f3] ring-1 ring-black/10">
+            <img src="assets/дресскод/5.jpg" alt="Референс образа в палитре дресс-кода" class="absolute inset-0 w-full h-full object-cover" loading="lazy" width="640" height="800"/>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ===== DAY SCHEDULE — кремовый блок по палитре сайта ===== -->
+  <section class="relative z-10 -mt-px overflow-hidden py-20 md:py-36 lg:py-40 pb-0 md:pb-0 lg:pb-0" aria-labelledby="schedule-heading">
+    <div class="absolute inset-0 z-0 pointer-events-none bg-[linear-gradient(180deg,rgba(255,253,245,0.78)_0%,rgba(250,243,232,0.77)_50%,rgba(245,237,214,0.78)_100%)]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 z-0 opacity-[0.04]" aria-hidden="true" style="background-image: radial-gradient(circle, #0A4D73 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="relative z-[2]">
+    <div class="max-w-xl md:max-w-3xl lg:max-w-4xl mx-auto px-6 md:px-10 lg:px-12 relative z-10">
+      <div class="text-center mb-14 md:mb-20 lg:mb-24">
+        <div class="heading-wedding-frame heading-wedding-frame--schedule mb-3 md:mb-5">
+          <div class="heading-wedding-frame__plate">
+            <span class="heading-wedding-frame__rings" aria-hidden="true">
+              <i class="heading-wedding-frame__ring"></i>
+              <i class="heading-wedding-frame__ring"></i>
+            </span>
+            <span class="heading-wedding-frame__spark heading-wedding-frame__spark--l" aria-hidden="true"></span>
+            <span class="heading-wedding-frame__spark heading-wedding-frame__spark--r" aria-hidden="true"></span>
+            <p class="gallery-section-eyebrow-gradient font-sans font-pacifico font-bold text-base sm:text-lg md:text-xl lg:text-2xl tracking-[0.3em] uppercase">Расписание</p>
+          </div>
+        </div>
+        <h2 id="schedule-heading" class="font-serif text-4xl md:text-6xl lg:text-7xl text-[#0A4D73] font-light">Ход дня</h2>
+        <div class="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#EAD9B0] to-transparent mx-auto mt-5 md:mt-7"></div>
+      </div>
+
+      <div class="schedule-scroll mx-auto max-w-xl md:max-w-3xl lg:max-w-4xl px-2 sm:px-4 md:px-6">
+        <div class="schedule-scroll-roll schedule-scroll-roll--top" aria-hidden="true"></div>
+        <div class="schedule-scroll-paper">
+      <div class="relative px-5 sm:px-7 md:px-9 lg:px-11 py-8 sm:py-9 md:py-11 lg:py-12">
+        <div class="pointer-events-none absolute left-[4.35rem] md:left-[8.875rem] lg:left-[10.125rem] top-4 bottom-4 w-px md:w-[2px] bg-gradient-to-b from-[#c9b08a] via-[#EAD9B0] to-[#c9b08a] hidden sm:block z-0 opacity-90" aria-hidden="true"></div>
+        <ol class="relative z-10 space-y-0 list-none p-0 m-0">
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T10:30">10:30</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Сбор родственников</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Собираемся по адресу: ул.&nbsp;Краснознаменная,&nbsp;78</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T11:30">11:30</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Выезд в ЗАГС</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Рассаживаемся в специально подготовленные машины — они довезут вас куда надо&nbsp;😉</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T12:00">12:00</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Регистрация в ЗАГСе</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Надеемся на вашу поддержку — мы очень переживаем.</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T14:30">14:30</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Сбор гостей (друзей)</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Приезжаем в «Замок Короля» по адресу: ул.&nbsp;Краснознаменная,&nbsp;78. Вас ждёт ведущий Ян — он всё объяснит и сориентирует.</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T15:00">15:00</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Welcome</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Хотим скрасить ожидание главных виновников торжества.</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T15:30">15:30</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Выездная церемония</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Хотим подарить вам незабываемый день — не обычную скучную регистрацию в ЗАГСе.</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T16:00">16:00</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Начало банкета</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Пора перекусить и отдохнуть.</p>
+          </div>
+        </li>
+
+        <li class="relative flex gap-4 sm:gap-6 md:gap-10 pb-10 md:pb-16 lg:pb-[4.5rem] last:pb-0">
+          <time class="font-sans font-pacifico font-bold tracking-[0.22em] text-lg md:text-2xl lg:text-3xl text-[#1A7DC4] w-14 md:w-24 lg:w-28 shrink-0 text-right pt-0.5 md:pt-1" datetime="2026-08-07T22:30">22:30</time>
+          <div class="relative shrink-0 w-3 flex justify-center pt-2 sm:hidden" aria-hidden="true"><span class="w-2 h-2 rounded-full bg-[#1A7DC4] ring-4 ring-[#FFFDF5]"></span></div>
+          <div class="relative shrink-0 w-3 md:w-4 justify-center pt-2 md:pt-2.5 hidden sm:flex" aria-hidden="true"><span class="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#1A7DC4] ring-4 md:ring-[6px] ring-[#F5EDD6] z-10"></span></div>
+          <div class="min-w-0 flex-1 pt-0.5 md:pt-1">
+            <h3 class="font-sans font-pacifico font-bold text-lg md:text-2xl lg:text-3xl text-[#0A4D73] leading-snug">Конец вечера</h3>
+            <p class="mt-1.5 md:mt-3 text-sm md:text-lg lg:text-xl text-[#0A4D73]/65 md:leading-relaxed lg:leading-relaxed font-sans font-pacifico font-bold">Даже такой прекрасный день когда-нибудь заканчивается.</p>
+          </div>
+        </li>
+        </ol>
+      </div>
+        </div>
+        <div class="schedule-scroll-roll schedule-scroll-roll--bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+
+  <!-- ===== COUNTDOWN SECTION — DETAILED ===== -->
+  <!-- -mt-px: убирает субпиксельную щель со свитком; верх градиента долго держит #F5EDD6 как фон расписания -->
+  <section id="footer-countdown" class="relative z-10 -mt-px pt-24 pb-0 overflow-hidden">
+    <!-- Крем → лёд: без раннего ухода в более светлый #FAF3E8 у верхнего края (он и давал «ступеньку») -->
+    <div
+      class="absolute inset-0 z-0 pointer-events-none"
+      style="background:
+        linear-gradient(90deg, rgba(164,214,249,0.06) 0%, rgba(252,250,246,0) 22%, rgba(252,250,246,0) 78%, rgba(164,214,249,0.06) 100%),
+        linear-gradient(180deg,
+          rgba(245,237,214,0.78) 0%,
+          rgba(245,237,214,0.78) 24%,
+          rgba(241,232,218,0.78) 34%,
+          rgba(233,230,226,0.78) 44%,
+          rgba(225,236,241,0.79) 54%,
+          rgba(219,239,245,0.79) 64%,
+          rgba(234,246,254,0.79) 76%,
+          rgba(227,241,250,0.8) 88%,
+          rgba(217,232,244,0.8) 100%);"
+      aria-hidden="true"
+    ></div>
+    <div class="absolute inset-0 z-[2] pointer-events-none opacity-[0.03]" aria-hidden="true" style="background-image: radial-gradient(circle, #0A4D73 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+    <div class="relative z-10 text-center px-6 pb-28 md:pb-36 pt-4 sm:pt-5 md:pt-6">
+      <div class="heading-wedding-frame heading-wedding-frame--countdown mb-3 md:mb-5">
+        <div class="heading-wedding-frame__plate">
+          <span class="heading-wedding-frame__rings" aria-hidden="true">
+            <i class="heading-wedding-frame__ring"></i>
+            <i class="heading-wedding-frame__ring"></i>
+          </span>
+          <p class="gallery-section-eyebrow-gradient font-sans font-pacifico font-bold text-base sm:text-lg md:text-xl lg:text-2xl tracking-[0.3em] uppercase">До нашей свадьбы</p>
+        </div>
+      </div>
+      <div class="w-16 md:w-24 h-px bg-gradient-to-r from-transparent via-[#EAD9B0] to-transparent mx-auto mt-2 md:mt-3 mb-6 md:mb-8 opacity-90" aria-hidden="true"></div>
+      <p class="font-serif text-[#0A4D73] text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-10 md:mb-14 leading-none">7 Августа</p>
+
+      <!-- Big countdown blocks -->
+      <div class="flex justify-center gap-3 sm:gap-5 md:gap-10">
+        <div class="flex flex-col items-center">
+          <div class="bg-[#FFFDF5]/70 backdrop-blur-sm border border-[#EAD9B0] rounded-lg p-3 sm:p-5 md:p-8 min-w-[72px] sm:min-w-[90px]">
+            <span id="count-days" class="font-serif text-2xl sm:text-3xl md:text-6xl text-[#0A4D73]">—</span>
+          </div>
+          <span class="count-unit-label font-pacifico font-bold text-[10px] tracking-[0.3em] uppercase text-[#0A4D73]/50 mt-3">дней</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="bg-[#FFFDF5]/70 backdrop-blur-sm border border-[#EAD9B0] rounded-lg p-3 sm:p-5 md:p-8 min-w-[72px] sm:min-w-[90px]">
+            <span id="count-hours" class="font-serif text-2xl sm:text-3xl md:text-6xl text-[#0A4D73]">—</span>
+          </div>
+          <span class="count-unit-label font-pacifico font-bold text-[10px] tracking-[0.3em] uppercase text-[#0A4D73]/50 mt-3">часов</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="bg-[#FFFDF5]/70 backdrop-blur-sm border border-[#EAD9B0] rounded-lg p-3 sm:p-5 md:p-8 min-w-[72px] sm:min-w-[90px]">
+            <span id="count-mins" class="font-serif text-2xl sm:text-3xl md:text-6xl text-[#0A4D73]">—</span>
+          </div>
+          <span class="count-unit-label font-pacifico font-bold text-[10px] tracking-[0.3em] uppercase text-[#0A4D73]/50 mt-3">минут</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="bg-[#FFFDF5]/70 backdrop-blur-sm border border-[#EAD9B0] rounded-lg p-3 sm:p-5 md:p-8 min-w-[72px] sm:min-w-[90px]">
+            <span id="count-secs" class="font-serif text-2xl sm:text-3xl md:text-6xl text-[#0A4D73]">—</span>
+          </div>
+          <span class="count-unit-label font-pacifico font-bold text-[10px] tracking-[0.3em] uppercase text-[#0A4D73]/50 mt-3">секунд</span>
+        </div>
+      </div>
+
+      <!-- Дата в кремовой «таблетке» -->
+      <div class="mt-12 md:mt-14 inline-flex items-center gap-3 sm:gap-4 bg-[#FFFDF5] border border-[#EAD9B0] rounded-full px-7 py-3.5 sm:px-10 sm:py-4 shadow-[0_10px_40px_rgba(10,77,115,0.1),0_2px_10px_rgba(10,77,115,0.05)]">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[#0A4D73]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+        </svg>
+        <p class="font-serif text-[#0A4D73] text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug">7 августа 2026 года</p>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <script>
+    // ===== Countdown Timer =====
+    const weddingDate = new Date('2026-08-07T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '0';
+        document.getElementById('minutes').textContent = '0';
+        document.getElementById('seconds').textContent = '0';
+        document.getElementById('count-days').textContent = '0';
+        document.getElementById('count-hours').textContent = '0';
+        document.getElementById('count-mins').textContent = '0';
+        document.getElementById('count-secs').textContent = '0';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      // Hero countdown
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+
+      // Detailed section countdown
+      document.getElementById('count-days').textContent = days;
+      document.getElementById('count-hours').textContent = hours;
+      document.getElementById('count-mins').textContent = minutes;
+      document.getElementById('count-secs').textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+  <script>
+    (function () {
+      var wrap = document.getElementById('site-music-player');
+      var audio = document.getElementById('site-music-audio');
+      var btn = document.getElementById('site-music-toggle');
+      if (!wrap || !audio || !btn) return;
+
+      /* По очереди: ваш файл в assets/music, затем запасной тестовый MP3 (нужен интернет) */
+      var CANDIDATES = [
+        'assets/music/melody.mp3',
+        'assets/music/melody.m4a',
+        'assets/music/music.mp3',
+        'assets/music/track.mp3',
+        'https://archive.org/download/testmp3testfile/mpthreetest.mp3'
+      ];
+
+      var loadIndex = -1;
+      audio.volume = 0.65;
+      try {
+        audio.playsInline = true;
+      } catch (e) {}
+
+      function syncUi() {
+        var playing = !audio.paused;
+        wrap.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? 'Поставить музыку на паузу' : 'Включить музыку');
+      }
+
+      function isAutoplayBlocked(err) {
+        if (!err) return false;
+        if (err.name === 'NotAllowedError') return true;
+        var msg = String(err.message || '');
+        return /interact with the document|user gesture|not allowed by the user agent|play\s*\(\)\s*request was interrupted/i.test(
+          msg
+        );
+      }
+
+      function playFrom(index) {
+        if (index >= CANDIDATES.length) {
+          wrap.classList.add('site-music-player--error');
+          btn.setAttribute('aria-label', 'Музыка недоступна. Добавьте assets/music/melody.mp3 или проверьте интернет.');
+          syncUi();
+          return;
+        }
+        loadIndex = index;
+        wrap.classList.remove('site-music-player--error');
+        audio.src = CANDIDATES[index];
+        audio.load();
+        var p = audio.play();
+        if (p === undefined) return;
+        p.then(syncUi).catch(function (err) {
+          if (isAutoplayBlocked(err)) {
+            /* Автовоспроизведение запрещено политикой браузера — ждём клик по кнопке */
+            syncUi();
+            return;
+          }
+          playFrom(index + 1);
+        });
+      }
+
+      function tryAutoplay() {
+        if (loadIndex < 0) {
+          playFrom(0);
+        }
+      }
+
+      btn.addEventListener('click', function () {
+        if (!audio.paused) {
+          audio.pause();
+          syncUi();
+          return;
+        }
+        if (loadIndex < 0) {
+          playFrom(0);
+        } else {
+          var p = audio.play();
+          if (p !== undefined) p.then(syncUi).catch(syncUi);
+        }
+      });
+
+      audio.addEventListener('play', syncUi);
+      audio.addEventListener('pause', syncUi);
+      syncUi();
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', tryAutoplay);
+      } else {
+        tryAutoplay();
+      }
+
+      /* После обновления страницы (новая загрузка) снова вызывается tryAutoplay. Из bfcache — пробуем продолжить */
+      window.addEventListener('pageshow', function (ev) {
+        if (ev.persisted && loadIndex >= 0 && audio.paused) {
+          var p = audio.play();
+          if (p !== undefined) p.then(syncUi).catch(syncUi);
+        }
+      });
+    })();
+  </script>
+
+  <!-- Цифры — Great Vibes; буквы — следующий шрифт в стеке (Great Vibes / Pacifico / system) -->
+  <style>
+    @font-face {
+      font-family: 'Great Vibes Digits';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/l/font?kit=RWmMoKWR9v4ksMfaWd_JN-XHm6syPVNYPmKiHU5u&skey=1a66edef5eadc723&v=v21) format('woff2');
+      unicode-range: U+0030-0039;
+    }
+    html,
+    body,
+    .font-sans,
+    .font-serif,
+    .font-greatVibes {
+      font-family: 'Great Vibes Digits', 'Great Vibes', cursive !important;
+    }
+    .font-pacifico {
+      font-family: 'Great Vibes Digits', 'Pacifico', cursive !important;
+    }
+    .font-ui-caps {
+      font-family: 'Great Vibes Digits', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+    }
+  </style>
+</body>
+</html>

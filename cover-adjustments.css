@@ -1,0 +1,298 @@
+/* ============================================================
+   DESKTOP (md+) — весь cover в одну колонку flex
+   ============================================================ */
+
+/* Главная колонка обложки (z-[11]): общие свойства без padding-bottom — он ниже по брейкпоинтам */
+#cover .relative.w-full.h-full.flex.flex-col.justify-between {
+  justify-content: flex-start !important;
+  gap: 0;
+}
+
+@media (max-width: 767px) {
+  #cover .relative.w-full.h-full.flex.flex-col.justify-between {
+    padding-bottom: 1rem !important;
+  }
+}
+
+/* ---------- Sofia: вынести из flex-потока на десктопе — выше и правее ---------- */
+@media (min-width: 768px) {
+  #cover .cover-desktop-sofia {
+    position: absolute !important;
+    bottom: 6.75rem !important;
+    left: 1.5rem !important;
+    top: auto !important;
+    right: auto !important;
+    z-index: 5;
+  }
+
+  /* «НЕВЕСТА» и «София»: зазор, чтобы скрипт не наезжал на подпись */
+  #cover .cover-desktop-sofia > div:first-child > p:last-child {
+    margin-top: 0.5rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  #cover .cover-desktop-sofia {
+    bottom: 7.25rem !important;
+    left: 2.25rem !important;
+  }
+}
+
+/*
+ * Блок сердце + счётчик — ТОЛЬКО мобила (max-width: 767px).
+ * Меняй margin-top / padding-top здесь: десктоп не затрагивается.
+ */
+@media (max-width: 767px) {
+  #cover .cover-heart-countdown {
+    margin-top: 0.35rem;
+    padding-top: 0.7rem;
+    margin-bottom: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+}
+
+/*
+ * Блок сердце + счётчик — ТОЛЬКО десктоп (min-width: 768px).
+ * Меняй margin-top / padding-top / margin-bottom здесь: телефон не затрагивается.
+ */
+@media (min-width: 768px) {
+  #cover .cover-heart-countdown {
+    margin-top: 270px;
+    padding-top: 0.9rem;
+    margin-bottom: 18px;
+  }
+}
+
+/* Внутри блока только декор сердца, без дополнительного сдвига */
+#cover .heart-section {
+  padding-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---------- Зазор между парами элементов (только десктоп md+) ---------- */
+@media (min-width: 768px) {
+  #cover .relative.w-full.h-full.flex.flex-col.justify-between > :first-child {
+    margin-bottom: 16px;
+  }
+
+  #cover .relative.w-full.h-full.flex.flex-col.justify-between {
+    padding-bottom: 7rem !important;
+  }
+}
+
+/* ---------- Зазор между цифрами счётчика ---------- */
+#cover #countdown .flex.gap-3  { gap: 6px !important; }
+#cover #countdown .flex.gap-5  { gap: 8px !important; }
+#cover #countdown .flex.gap-10 { gap: 6px !important; }
+
+/* ---------- "До нашей свадьбы" — жирнее; размер на мобиле из разметки, не 1.5rem ---------- */
+#cover #countdown > p:first-child {
+  font-weight: 900 !important;
+}
+
+@media (min-width: 768px) {
+  #cover #countdown > p:first-child {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* ---------- «7 августа 2026» под счётчиком: отдельно мобила / десктоп ---------- */
+@media (max-width: 767px) {
+  #cover #countdown > p:last-child {
+    font-size: 1.125rem !important;
+    font-weight: 900 !important;
+    margin-top: 1px !important;
+    margin-bottom: 0.35rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #cover #countdown > p:last-child {
+    font-size: 1.75rem !important;
+    font-weight: 900 !important;
+    margin-top: 1px !important;
+    margin-bottom: 0.35rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  #cover #countdown > p:last-child {
+    font-size: 2.25rem !important;
+  }
+}
+
+/* Подписи к цифрам — тот же шрифт, что у «До нашей свадьбы» (Pacifico + цифры Great Vibes Digits) */
+#cover #countdown .count-unit-label,
+#footer-countdown .count-unit-label {
+  font-family: 'Great Vibes Digits', 'Pacifico', cursive !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================================
+   «Когда мы были маленькими» — паспарту Sky Clarity + Cream
+   Толщина: --childhood-gold-inset (по умолчанию 8px)
+   ============================================================ */
+
+#childhood-story .childhood-photo-card {
+  --childhood-gold-inset: 8px;
+}
+
+#carousel-wrap.childhood-gold-mat {
+  --childhood-gold-inset: 8px;
+}
+
+/* Три слоя: крем/янтарь + лёд + блик (палитра сайта) */
+@keyframes childhood-gold-shimmer {
+  0%,
+  100% {
+    background-position:
+      12% 38%,
+      -42% -38%,
+      8% 45%;
+  }
+  33% {
+    background-position:
+      78% 22%,
+      55% 25%,
+      62% 30%;
+  }
+  66% {
+    background-position:
+      28% 72%,
+      130% 70%,
+      88% 68%;
+  }
+}
+
+#childhood-story .childhood-photo-card .flip-card-front.childhood-gold-mat,
+#childhood-story .childhood-photo-card .flip-card-back.childhood-gold-mat,
+#carousel-wrap.childhood-gold-mat {
+  padding: var(--childhood-gold-inset);
+  box-sizing: border-box;
+  border: none;
+  background-color: #ead9b0;
+  background-image:
+    linear-gradient(
+      145deg,
+      #c9b078 0%,
+      #ead9b0 18%,
+      #f5edd6 32%,
+      #fffdf5 48%,
+      #d4ecfc 58%,
+      #a4d6f9 72%,
+      #5bb2f0 88%,
+      #1a7dc4 100%
+    ),
+    linear-gradient(
+      118deg,
+      rgba(255, 253, 245, 0) 0%,
+      rgba(234, 246, 254, 0.35) 28%,
+      rgba(255, 255, 255, 0.65) 42%,
+      rgba(255, 255, 255, 0.88) 50%,
+      rgba(234, 246, 254, 0.55) 58%,
+      rgba(255, 253, 245, 0.25) 72%,
+      rgba(255, 253, 245, 0) 100%
+    ),
+    linear-gradient(
+      95deg,
+      rgba(234, 217, 176, 0) 0%,
+      rgba(164, 214, 249, 0.35) 22%,
+      rgba(91, 178, 240, 0.55) 40%,
+      rgba(255, 253, 245, 0.5) 52%,
+      rgba(234, 217, 176, 0.45) 68%,
+      rgba(26, 125, 196, 0.25) 82%,
+      rgba(234, 217, 176, 0) 100%
+    );
+  background-size: 260% 260%, 220% 220%, 300% 130%;
+  background-repeat: no-repeat;
+  animation: childhood-gold-shimmer 8s ease-in-out infinite;
+  box-shadow:
+    0 0 12px rgba(164, 214, 249, 0.45),
+    0 0 20px rgba(26, 125, 196, 0.2),
+    0 2px 10px rgba(10, 77, 115, 0.12);
+}
+
+/* Вторая карточка — сдвиг фазы (~половина цикла при 8s) */
+#childhood-story .sofia-flip .flip-card-front.childhood-gold-mat,
+#childhood-story .sofia-flip .flip-card-back.childhood-gold-mat {
+  animation-delay: -4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #childhood-story .childhood-photo-card .flip-card-front.childhood-gold-mat,
+  #childhood-story .childhood-photo-card .flip-card-back.childhood-gold-mat,
+  #carousel-wrap.childhood-gold-mat {
+    animation: none;
+    background-image: linear-gradient(
+      145deg,
+      #c9b078 0%,
+      #ead9b0 22%,
+      #f5edd6 45%,
+      #a4d6f9 70%,
+      #1a7dc4 100%
+    );
+    background-size: 100% 100%;
+  }
+}
+
+/* «Листайте» — в потоке flex-колонки обложки (index.html), не position:absolute */
+
+/* ---------- Карусель галереи: размеры как в example.html (h-72 + md 480px фикс, ⅔ / ⅓); оформление — в index.html ---------- */
+
+#wedding-gallery .carousel-slide-body .carousel-slide-media img {
+  display: block;
+  width: 100%;
+  height: 18rem; /* h-72 */
+  min-height: 18rem;
+  object-fit: cover;
+}
+
+/* Телефон: колонка фото + подпись — подпись растягивается на всю ширину и высоту «хвоста», текст по центру */
+@media (max-width: 767px) {
+  #wedding-gallery .carousel-slide-body {
+    min-height: calc(18rem + clamp(12.5rem, 46vw, 18rem));
+  }
+
+  #wedding-gallery .carousel-slide-body .carousel-slide-caption {
+    flex: 1 1 auto;
+    align-self: stretch;
+    width: 100%;
+    min-height: clamp(12.5rem, 46vw, 18rem);
+    justify-content: center;
+  }
+
+  #wedding-gallery .carousel-slide-body .carousel-slide-caption > p {
+    width: 100%;
+    max-width: 22rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) {
+  #wedding-gallery .carousel-slide-body .carousel-slide-media {
+    flex: 0 0 66.666667% !important;
+    width: 66.666667% !important;
+    max-width: 66.666667% !important;
+  }
+
+  #wedding-gallery .carousel-slide-body .carousel-slide-caption {
+    flex: 0 0 33.333333% !important;
+    width: 33.333333% !important;
+    max-width: 33.333333% !important;
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  /* md:h-[480px] из example — фиксированная высота, не min-height */
+  #wedding-gallery .carousel-slide-body .carousel-slide-media img {
+    height: 480px;
+    min-height: 480px;
+    max-height: 480px;
+  }
+}

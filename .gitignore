@@ -1,0 +1,11 @@
+# Dependencies — восстанавливаются командой: npm install
+node_modules/
+
+# Логи и локальная среда
+npm-debug.log*
+.env
+.env.local
+
+# ОС / редактор
+.DS_Store
+Thumbs.db
